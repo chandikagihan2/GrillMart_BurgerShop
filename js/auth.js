@@ -4,10 +4,10 @@
     const role = sessionStorage.getItem(roleKey);
 
     function homeForRole(userRole) {
-        return userRole === "sales" ? "pos.html" : "Index.html";
+        return userRole === "sales" ? "pos.html" : "dashboard.html";
     }
 
-    if (currentPage === "login.html") {
+    if (currentPage === "index.html" || currentPage === "login.html") {
         if (role === "admin" || role === "sales") {
             window.location.replace(homeForRole(role));
         }
@@ -16,7 +16,7 @@
 
     if (role !== "admin" && role !== "sales") {
         document.documentElement.style.visibility = "hidden";
-        window.location.replace("login.html");
+        window.location.replace("index.html");
         return;
     }
 
@@ -30,7 +30,7 @@
         document.querySelectorAll(".auth-logout").forEach(button => {
             button.addEventListener("click", function() {
                 sessionStorage.removeItem(roleKey);
-                window.location.replace("login.html");
+                window.location.replace("index.html");
             });
         });
     });
