@@ -25,23 +25,23 @@
 
                 <nav class="nav flex-column">
 
-                    <a href="#" class="nav-link active" data-page="dashboard">
+                    <a href="Index.html" class="nav-link active" data-page="dashboard">
                         <i class="bi bi-grid"></i> Dashboard
                     </a>
 
-                    <a href="#" class="nav-link" data-page="products">
+                    <a href="product.html" class="nav-link" data-page="products">
                         <i class="bi bi-basket"></i> Products
                     </a>
 
-                    <a href="#" class="nav-link" data-page="customers">
+                    <a href="customers.html" class="nav-link" data-page="customers">
                         <i class="bi bi-people"></i> Customers
                     </a>
 
-                    <a href="#" class="nav-link" data-page="pos">
+                    <a href="pos.html" class="nav-link" data-page="pos">
                         <i class="bi bi-cart3"></i> New Order
                     </a>
 
-                    <a href="#" class="nav-link" data-page="orders">
+                    <a href="order.html" class="nav-link" data-page="orders">
                         <i class="bi bi-receipt"></i> Orders
                     </a>
 
@@ -63,24 +63,111 @@
                 </header>
 
                 <section id="dashboard" class="page-section">
-                    <h5>Welcome to GrillMaster</h5>
-                    <p>Your Restaurant Management Dashboard</p>
-                </section>
 
-                <section id="products" class="page-section d-none">
-                    <h5>Products Management</h5>
-                </section>
 
-                <section id="customers" class="page-section d-none">
-                    <h5>Customers Management</h5>
-                </section>
+                    <div class="dashboard-content">
 
-                <section id="pos" class="page-section d-none">
-                    <h5>New Order</h5>
-                </section>
+                        <div class="dashboard-heading">
+                            <div>
+                                <h2>Dashboard</h2>
+                                <p>Welcome back! Here's what's happening at GrillMaster.</p>
+                            </div>
+                            <span id="dashboard-date"></span>
+                        </div>
 
-                <section id="orders" class="page-section d-none">
-                    <h5>Order History</h5>
+                        <div class="row g-4 mb-4">
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon">
+                                        <i class="bi bi-box-seam"></i>
+                                    </div>
+                                    <p>Total Products</p>
+                                    <h3 id="total-products">0</h3>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon">
+                                        <i class="bi bi-people"></i>
+                                    </div>
+                                    <p>Total Customers</p>
+                                    <h3 id="total-customers">0</h3>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon">
+                                        <i class="bi bi-receipt"></i>
+                                    </div>
+                                    <p>Total Orders</p>
+                                    <h3 id="total-orders">0</h3>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon">
+                                        <i class="bi bi-currency-dollar"></i>
+                                    </div>
+                                    <p>Total Sales</p>
+                                    <h3 id="total-sales">Rs. 0.00</h3>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row g-4 mb-4">
+
+                            <div class="col-lg-6">
+                                <div class="dashboard-info-card">
+                                    <h5>Today's Sales</h5>
+                                    <h2 id="today-sales">Rs. 0.00</h2>
+                                    <p id="today-orders">0 orders today</p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="dashboard-info-card">
+                                    <h5>Average Order Value</h5>
+                                    <h2 id="average-order">Rs. 0.00</h2>
+                                    <p>Average amount per order</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="recent-orders-card">
+
+                            <div class="recent-orders-heading">
+                                <h5>Recent Orders</h5>
+                                <a href="orders.html">View All</a>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table dashboard-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Date</th>
+                                            <th>Payment</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="recent-orders">
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
                 </section>
 
             </main>
@@ -92,4 +179,5 @@
     <script src="js/app.js"></script>
 
 </body>
+
 </html>
