@@ -34,6 +34,7 @@ navLinks.forEach(link => {
 
 // ----------------------------------------------------------------------------------
 
+if (document.getElementById("dashboard-date")) {
 const orders = JSON.parse(localStorage.getItem("grillmasterOrders")) || [];
 const products = JSON.parse(localStorage.getItem("grillmasterProducts")) || [];
 const customers = JSON.parse(localStorage.getItem("grillmasterCustomers")) || [];
@@ -129,10 +130,12 @@ latestOrders.forEach(order => {
 
     recentOrders.appendChild(row);
 });
+}
 
 
 // ----------------------------------------------------------------------------------
 
+if (document.getElementById("product-form")) {
 const defaultProducts = [
     { id: 1, name: "Classic Burger", category: "Burgers", price: 850, stock: 20 },
     { id: 2, name: "Beef Burger(M)", category: "Burgers", price: 1000, stock: 20 },
@@ -348,3 +351,4 @@ document.getElementById("product-search").addEventListener("input", displayProdu
 document.getElementById("category-filter").addEventListener("change", displayProducts);
 
 displayProducts();
+}

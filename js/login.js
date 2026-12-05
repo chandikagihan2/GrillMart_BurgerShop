@@ -1,8 +1,7 @@
 
 function selectRole(role) {
-    if (role === "admin") {
-        window.location.href = "Index.html";
-    } else if (role === "sales") {
-        window.location.href = "sales.html";
-    }
+    if (role !== "admin" && role !== "sales") return;
+
+    sessionStorage.setItem("grillmasterUserRole", role);
+    window.location.replace(role === "admin" ? "Index.html" : "pos.html");
 }
