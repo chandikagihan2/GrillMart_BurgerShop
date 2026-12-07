@@ -1,4 +1,3 @@
-
 function selectRole(role) {
     if (role !== "admin" && role !== "sales") return;
 
