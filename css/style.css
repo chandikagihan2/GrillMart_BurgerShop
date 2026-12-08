@@ -1017,3 +1017,249 @@ body {
         padding: 17px;
     }
 }
+
+/* customer management */
+
+.customers-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.customers-stat-card {
+    background: #171c1a;
+    border: 1px solid #29332e;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.customers-stat-card p {
+    color: #a4ada8;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.customers-stat-card h3 {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.customers-stat-card > i {
+    color: #28d17c;
+    font-size: 32px;
+}
+
+.customers-table-card {
+    background: #171c1a;
+    border: 1px solid #29332e;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.customers-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.customers-section-header h5 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.customers-section-header p {
+    color: #929d96;
+    font-size: 13px;
+    margin: 0;
+}
+
+.customers-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.customers-search {
+    position: relative;
+    flex: 1;
+}
+
+.customers-search i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #89958e;
+}
+
+.customers-search input {
+    width: 100%;
+    background: #101512;
+    border: 1px solid #303b34;
+    border-radius: 8px;
+    color: #ffffff;
+    padding: 11px 15px 11px 42px;
+    outline: none;
+}
+
+.customers-search input:focus {
+    border-color: #28d17c;
+}
+
+.customers-toolbar select {
+    max-width: 180px;
+    background-color: #101512;
+    border: 1px solid #303b34;
+    color: #ffffff;
+}
+
+.customers-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.customers-table thead th {
+    background: #202923;
+    color: #aebbb3;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 15px;
+    border-bottom: 1px solid #344139;
+    white-space: nowrap;
+}
+
+.customers-table tbody td {
+    background: #171c1a;
+    color: #e5ebe7;
+    border-bottom: 1px solid #29332e;
+    padding: 16px 15px;
+    font-size: 13px;
+}
+
+.customers-table tbody tr:hover td {
+    background: #202923;
+}
+
+.customers-modal {
+    background: #171c1a;
+    border: 1px solid #344139;
+    color: #ffffff;
+    border-radius: 14px;
+}
+
+.customers-modal .modal-header {
+    border-bottom: 1px solid #344139;
+}
+
+.customers-modal .modal-footer {
+    border-top: 1px solid #344139;
+}
+
+.customers-modal .form-label {
+    color: #c4cec8;
+    font-size: 13px;
+}
+
+.customers-modal .form-control,
+.customers-modal .form-select {
+    background: #101512;
+    border: 1px solid #344139;
+    color: #ffffff;
+    padding: 11px;
+}
+
+.customers-modal .form-control:focus,
+.customers-modal .form-select:focus {
+    border-color: #28d17c;
+    box-shadow: none;
+}
+
+.customers-modal .form-control::placeholder {
+    color: #748078;
+}
+
+.customers-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #9ba69f;
+}
+
+.customers-empty i {
+    font-size: 42px;
+    color: #28d17c;
+}
+
+.customers-empty h6 {
+    color: #ffffff;
+    margin-top: 12px;
+}
+
+.customers-empty p {
+    font-size: 13px;
+}
+
+.customers-status {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.customers-status.active {
+    background: rgba(40, 209, 124, 0.15);
+    color: #28d17c;
+}
+
+.customers-status.inactive {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+}
+
+.customers-action-btn {
+    border: 0;
+    background: transparent;
+    font-size: 17px;
+    margin-right: 8px;
+    padding: 2px;
+}
+
+.customers-edit-btn {
+    color: #28d17c;
+}
+
+.customers-delete-btn {
+    color: #dc3545;
+}
+
+@media (max-width: 768px) {
+    .customers-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .customers-section-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .customers-toolbar {
+        flex-direction: column;
+    }
+
+    .customers-toolbar select {
+        max-width: 100%;
+    }
+
+    .customers-table-card {
+        padding: 15px;
+    }
+}
