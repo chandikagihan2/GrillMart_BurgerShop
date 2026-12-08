@@ -53,7 +53,7 @@
             const statusCell = document.createElement("td");
             const status = document.createElement("span");
             status.className =
-                "customer-status " + customer.status.toLowerCase();
+                "customers-status " + customer.status.toLowerCase();
             status.textContent = customer.status;
             statusCell.appendChild(status);
             row.appendChild(statusCell);
@@ -61,7 +61,7 @@
             const actionCell = document.createElement("td");
             const editButton = document.createElement("button");
             editButton.type = "button";
-            editButton.className = "customer-action-btn customer-edit-btn";
+            editButton.className = "customers-action-btn customers-edit-btn";
             const editIcon = document.createElement("i");
             editIcon.className = "bi bi-pencil-square";
             editButton.appendChild(editIcon); editButton.setAttribute("aria-label", "Edit customer");
@@ -69,7 +69,7 @@
 
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
-            deleteButton.className = "customer-action-btn customer-delete-btn";
+            deleteButton.className = "customers-action-btn customers-delete-btn";
             const deleteIcon = document.createElement("i");
             deleteIcon.className = "bi bi-trash";
             deleteButton.appendChild(deleteIcon);
