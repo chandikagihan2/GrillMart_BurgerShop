@@ -1,66 +1,55 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+const orders = JSON.parse(
+    localStorage.getItem("grillmasterOrders") || "[]"
+);
 
-    const orders = JSON.parse(localStorage.getItem("grillmasterOrders")) || [];
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get("id");
 
-    const params = new URLSearchParams(window.location.search);
-    const orderId = params.get("id");
+const order = orders.find(item => item.orderId === orderId);
 
-    const order = orders.find(function (item) {
-        return String(item.orderId || item.id) === String(orderId);
-    });
+function formatCurrency(amount) {
+    return `Rs. ${Number(amount || 0).toFixed(2)}`;
+}
 
+function displayReceipt() {
     if (!order) {
         document.querySelector(".receipt-container").textContent =
-            "Order not found. Please return to POS.";
+            "Order not found!";
         return;
     }
 
-    function formatCurrency(amount) {
-        return "Rs. " + Number(amount || 0).toLocaleString("en-US", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-    }
-
-    document.getElementById("receipt-order-id").textContent =
-        order.orderId || order.id || "-";
-
-    document.getElementById("receipt-date").textContent =
-        order.date || order.orderDate || "-";
-
-    document.getElementById("receipt-customer").textContent =
-        order.customerName || order.customer || "Walk-in Customer";
-
-    document.getElementById("receipt-payment").textContent =
-        order.paymentMethod || order.payment || "-";
+    document.getElementById("receipt-order-id").textContent = order.orderId;
+    document.getElementById("receipt-date").textContent = order.date;
+    document.getElementById("receipt-customer").textContent = order.customer;
+    document.getElementById("receipt-payment").textContent = order.paymentMethod;
 
     const itemsContainer = document.getElementById("receipt-items");
+    itemsContainer.replaceChildren();
 
-    order.items.forEach(function (item) {
-
+    order.items.forEach(item => {
         const row = document.createElement("tr");
 
         const nameCell = document.createElement("td");
-        nameCell.textContent = item.name || item.productName || item.product || "Product";
+        nameCell.textContent = item.name;
 
         const quantityCell = document.createElement("td");
-        quantityCell.textContent = item.quantity || 0;
-
-        const price = Number(item.price || 0);
-        const quantity = Number(item.quantity || 0);
-        const itemTotal = Number(item.subtotal ?? price * quantity);
+        quantityCell.textContent = item.quantity;
 
         const priceCell = document.createElement("td");
-        priceCell.textContent = formatCurrency(price);
+        priceCell.textContent = formatCurrency(item.price);
 
         const totalCell = document.createElement("td");
-        totalCell.textContent = formatCurrency(itemTotal);
+        totalCell.textContent = formatCurrency(
+            item.price * item.quantity
+        );
 
-        row.appendChild(nameCell);
-        row.appendChild(quantityCell);
-        row.appendChild(priceCell);
-        row.appendChild(totalCell);
+        row.append(
+            nameCell,
+            quantityCell,
+            priceCell,
+            totalCell
+        );
 
         itemsContainer.appendChild(row);
     });
@@ -73,13 +62,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("receipt-total").textContent =
         formatCurrency(order.total);
+}
 
-    document.getElementById("print-receipt").addEventListener("click", function () {
-        window.print();
-    });
-
-    document.getElementById("back-to-pos").addEventListener("click", function () {
-        window.location.href = "pos.html";
-    });
-
+document.getElementById("print-receipt").addEventListener("click", () => {
+    window.print();
 });
+
+document.getElementById("back-to-pos").addEventListener("click", () => {
+    window.location.href = "pos.html";
+});
+
+displayReceipt();
