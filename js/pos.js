@@ -1,21 +1,7 @@
 
-const products = [
-    { id: 1, name: "Classic Burger", price: 850 },
-    { id: 2, name: "Beef Burger(M)", price: 1000 },
-    { id: 3, name: "Crispy Cheese Burger(M)", price: 1000 },
-    { id: 4, name: "Crispy Cheese Burger(L)", price: 1000 },
-    { id: 5, name: "Beef Burger(L)", price: 1000 },
-    { id: 6, name: "Chicken Pizza(L)", price: 1300 },
-    { id: 7, name: "French Fries", price: 450 },
-    { id: 8, name: "French Fries(L)", price: 650 },
-    { id: 9, name: "French Fries(M)", price: 550 },
-    { id: 10, name: "Pepsi", price: 250 },
-    { id: 11, name: "Coke", price: 250 },
-    { id: 12, name: "Fanta", price: 250 },
-    { id: 13, name: "Chocolate MilkShake", price: 250 },
-    { id: 14, name: "Beef Hot Dog(L)", price: 600 },
-    { id: 15, name: "Chicken Pizza(1 Slice)", price: 400 }
-];
+const products = JSON.parse(
+    localStorage.getItem("grillmasterProducts") || "[]"
+);
 
 let cart = [];
 
