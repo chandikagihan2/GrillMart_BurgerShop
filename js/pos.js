@@ -5,7 +5,6 @@ const products = JSON.parse(
 
 let cart = [];
 
-
 function addToCart(id) {
     const product = products.find(item => item.id === id);
 
@@ -14,7 +13,7 @@ function addToCart(id) {
     const existingItem = cart.find(item => item.id === id);
     const currentQuantity = existingItem ? existingItem.quantity : 0;
 
-    if (currentQuantity + 1 > product.stock) {
+    if (currentQuantity + 1 > Number(product.stock || 0)) {
         alert("Not enough stock available!");
         return;
     }
@@ -121,6 +120,18 @@ function changeQuantity(id, amount) {
 
     if (!item) return;
 
+    const product = products.find(product => product.id === id);
+
+    if (!product) return;
+
+    if (
+        amount > 0 &&
+        item.quantity + amount > Number(product.stock || 0)
+    ) {
+        alert("Not enough stock available!");
+        return;
+    }
+
     item.quantity += amount;
 
     if (item.quantity <= 0) {
@@ -153,6 +164,21 @@ function createBill() {
     const customerName = customerInput.value.trim() || "Walk-in Customer";
     const paymentMethod = paymentInput.value;
 
+    const latestProducts = JSON.parse(
+        localStorage.getItem("grillmasterProducts") || "[]"
+    );
+
+    const stockAvailable = cart.every(item => {
+        const product = latestProducts.find(product => product.id === item.id);
+
+        return product && Number(product.stock) >= item.quantity;
+    });
+
+    if (!stockAvailable) {
+        alert("Stock changed! Please check product quantities.");
+        return;
+    }
+
     const subtotal = cart.reduce(
         (total, item) => total + item.price * item.quantity,
         0
@@ -178,9 +204,27 @@ function createBill() {
 
     orders.push(order);
 
+    const updatedProducts = latestProducts.map(product => {
+        const cartItem = cart.find(item => item.id === product.id);
+
+        if (cartItem) {
+            return {
+                ...product,
+                stock: Number(product.stock) - cartItem.quantity
+            };
+        }
+
+        return product;
+    });
+
     localStorage.setItem(
         "grillmasterOrders",
         JSON.stringify(orders)
+    );
+
+    localStorage.setItem(
+        "grillmasterProducts",
+        JSON.stringify(updatedProducts)
     );
 
     alert("Bill created successfully!");
