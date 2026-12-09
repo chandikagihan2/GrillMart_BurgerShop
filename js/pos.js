@@ -14,7 +14,7 @@ function addToCart(id) {
     const existingItem = cart.find(item => item.id === id);
     const currentQuantity = existingItem ? existingItem.quantity : 0;
 
-    if (currentQuantity >= product.stock) {
+    if (currentQuantity + 1 > product.stock) {
         alert("Not enough stock available!");
         return;
     }
