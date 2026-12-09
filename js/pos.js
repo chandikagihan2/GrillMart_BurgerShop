@@ -5,12 +5,19 @@ const products = JSON.parse(
 
 let cart = [];
 
+
 function addToCart(id) {
     const product = products.find(item => item.id === id);
 
     if (!product) return;
 
     const existingItem = cart.find(item => item.id === id);
+    const currentQuantity = existingItem ? existingItem.quantity : 0;
+
+    if (currentQuantity >= product.stock) {
+        alert("Not enough stock available!");
+        return;
+    }
 
     if (existingItem) {
         existingItem.quantity++;
