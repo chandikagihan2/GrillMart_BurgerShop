@@ -192,8 +192,12 @@ function createBill() {
 
     alert("Bill created successfully!");
 
+    const orderId = order.orderId;
+
     clearCart();
     customerInput.value = "";
+
+    window.location.href = `receipt.html?id=${orderId}`;
 }
 
 updateCart();
